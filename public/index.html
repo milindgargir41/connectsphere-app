@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectSphere | Social Media Network</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="enhanced-styles.css">
+</head>
+
+<body class="login-mode">
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <h1>ConnectSphere</h1>
+                    <p>Connect with people around the world</p>
+                </div>
+
+                <form class="login-form">
+                    <h2>Welcome Back</h2>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <div class="switch-mode">
+                    <p>Don't have an account? <a href="#" onclick="showRegisterForm()">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-wrapper" style="display: none;">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-globe-americas"></i>
+                <h1>ConnectSphere</h1>
+            </div>
+
+            <div class="sidebar-user-profile">
+                <img src="" alt="" class="current-user-avatar" style="display: none;">
+                <div class="user-info">
+                    <span class="current-username">Guest</span>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <button class="nav-button" onclick="showSection('feed')">
+                    <i class="fas fa-home"></i>
+                    <span>Feed</span>
+                </button>
+                <button class="nav-button" onclick="showSection('create-post')">
+                    <i class="fas fa-plus"></i>
+                    <span>Create Post</span>
+                </button>
+                <button class="nav-button" onclick="showSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </button>
+                <button class="nav-button" onclick="showSection('search')">
+                    <i class="fas fa-search"></i>
+                    <span>Discover</span>
+                </button>
+                <button class="nav-button" onclick="showSection('notifications')">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </button>
+
+                <button class="nav-button" onclick="showSection('register')" id="register-nav" style="display: none;">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Sign Up</span>
+                </button>
+            </nav>
+
+            <div class="theme-toggle">
+                <button id="theme-button" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                    <span>Dark Mode</span>
+                </button>
+
+                <button onclick="logout()" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h2 id="current-section-title">Your Feed</h2>
+                <div class="user-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span id="users-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-file-alt"></i>
+                        <span id="posts-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-comments"></i>
+                        <span id="comments-count">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <section id="login" class="content-section">
+                <div class="section-card">
+                    <div class="login-prompt">
+                        <h3>Please log in to continue</h3>
+                        <p>Use the login form to access your account</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="register" class="content-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Join ConnectSphere</h3>
+                    </div>
+
+                    <form class="form-group" onsubmit="register(); return false;">
+                        <div class="input-group">
+                            <label for="username">
+                                <i class="fas fa-user"></i>
+                                Username
+                            </label>
+                            <input type="text" id="username" placeholder="Choose a unique username" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <input type="password" id="password" placeholder="Create a secure password" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="user-bio">
+                                <i class="fas fa-info-circle"></i>
+                                Bio (Optional)
+                            </label>
+                            <textarea id="user-bio" placeholder="Tell us about yourself..." rows="3"
+                                maxlength="500"></textarea>
+                        </div>
+
+                        <button type="submit" class="action-button">
+                            <i class="fas fa-check-circle"></i>
+                            Create Account
+                        </button>
+                    </form>
+
+                    <div class="switch-mode">
+                        <p>Already have an account? <a href="#" onclick="showLoginUI()">Login</a></p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="feed" class="content-section active">
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-home"></i>
+                        <h3>Your Feed</h3>
+                    </div>
+
+                    <div class="content-filter">
+                        <button class="filter-button active" onclick="displayPosts('latest')">
+                            <i class="fas fa-clock"></i>
+                            Latest
+                        </button>
+                        <button class="filter-button" onclick="displayPosts('oldest')">
+                            <i class="fas fa-history"></i>
+                            Oldest
+                        </button>
+                    </div>
+
+                    <div id="posts-container" class="posts-container"></div>
+                </div>
+            </section>
+
+            <section id="create-post" class="content-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-plus"></i>
+                        <h3>Share Something</h3>
+                    </div>
+
+                    <form class="form-group" onsubmit="createPost(); return false;">
+                        <div class="input-group">
+                            <textarea id="post-content" rows="4" placeholder="What's on your mind?"
+                                maxlength="500"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="post-image">
+                                <i class="fas fa-image"></i>
+                                Add Image (Optional)
+                            </label>
+                            <input type="file" id="post-image" accept="image/*">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="action-button">
+                                <i class="fas fa-paper-plane"></i>
+                                Share Post
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="profile" class="content-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-user"></i>
+                        <h3>Your Profile</h3>
+                    </div>
+
+                    <div id="profile-container"></div>
+                </div>
+            </section>
+
+            <section id="search" class="content-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-search"></i>
+                        <h3>Discover Users</h3>
+                    </div>
+
+                    <form class="form-group" onsubmit="searchUser(); return false;">
+                        <div class="input-group search-group">
+                            <input type="text" id="search-username" placeholder="Enter username to search" required>
+                            <button type="submit" class="search-button">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="search-result" class="search-result hidden"></div>
+                </div>
+            </section>
+
+            <section id="notifications" class="content-section">
+                <div class="section-card">
+                    <div class="section-header">
+                        <i class="fas fa-bell"></i>
+                        <h3>Notifications</h3>
+                    </div>
+
+                    <div id="notifications-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
